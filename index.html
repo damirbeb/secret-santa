@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>Тайный Санта 2027 🎄</title>
-  <meta name="description" content="Семейный Тайный Санта — нажмите на кнопку, чтобы узнать, кому вы дарите подарок!" />
-  <meta property="og:title" content="Тайный Санта 2027 🎄" />
+  <title>Тайный Санта Бектуровых 🎄</title>
+  <meta name="description" content="Нажмите на кнопку, чтобы узнать, кому вы дарите подарок!" />
+  <meta property="og:title" content="Тайный Санта Бектуровых 🎄" />
   <meta property="og:description" content="Откройте свою персональную ссылку, чтобы узнать, кому вы дарите подарок!" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -445,27 +445,30 @@
     }
 
     .result-box {
-      background: linear-gradient(145deg, #fff5f6 0%, #fff9eb 100%);
-      border: 2.5px solid #efc66a;
-      border-radius: 22px;
-      padding: 26px 18px;
-      margin: 10px 0 22px;
+      background: linear-gradient(155deg, #fff6f7 0%, #fffaf0 100%);
+      border: 2px solid #f0ca72;
+      border-radius: 24px;
+      padding: 32px 20px;
+      margin: 12px 0 22px;
+      box-shadow: 0 12px 32px rgba(201, 42, 62, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
       animation: popIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .result-label {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      margin-bottom: 8px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
     }
 
     .result-target {
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: clamp(2rem, 8.5vw, 2.7rem);
+      font-size: clamp(2.1rem, 8.8vw, 2.8rem);
       font-weight: 800;
       color: var(--red);
-      line-height: 1.2;
+      line-height: 1.18;
       word-break: break-word;
     }
 
@@ -523,20 +526,13 @@
     <!-- ==================== ORGANIZER VIEW ==================== -->
     <section id="organizer-view" class="card hidden">
       <div class="badge">🎄 Новый год 2027</div>
-      <h1>Семейный Тайный Санта</h1>
+      <h1>Тайный Санта Бектуровых</h1>
       <p class="subtitle">
-        Нажмите кнопку — и сайт создаст 4 секретные ссылки. Даже вы не узнаете, кому кто выпал!
+        Нажмите кнопку, чтобы создать 4 секретные ссылки. Жеребьёвка идёт строго по кругу, без обменов друг с другом.
       </p>
 
       <div id="file-protocol-warning" class="file-warning hidden">
-        ⚠️ Сайт сейчас открыт как локальный файл. Чтобы ссылки открывались у родных на телефонах, откройте его по опубликованному адресу (<code>https://...</code>).
-      </div>
-
-      <div class="note-box">
-        <span class="icon">✨</span>
-        <div>
-          <strong>Правило жеребьёвки:</strong> участники распределяются строго по кругу (никто не выпадает сам себе и нет парного обмена «друг другу»). Детям подарки дарят все!
-        </div>
+        ⚠️ Сайт сейчас открыт как локальный файл. Чтобы ссылки открывались на телефонах, откройте его по опубликованному адресу (<code>https://...</code>).
       </div>
 
       <div id="participants-list" class="participants-list"></div>
@@ -554,7 +550,7 @@
       <div id="links-section" class="links-section hidden">
         <div class="links-header">
           <h2>🎉 Готово! Разошлите ссылки</h2>
-          <p>Отправьте каждому его личную ссылку в WhatsApp. Внутри адреса результат зашифрован — подсмотреть случайно не получится.</p>
+          <p>Отправьте каждому его личную ссылку в WhatsApp. Результат зашифрован внутри адреса, случайно подсмотреть не получится.</p>
         </div>
         <div id="links-list"></div>
         <button type="button" id="btn-redraw" class="btn btn-secondary">
@@ -565,7 +561,7 @@
 
     <!-- ==================== PARTICIPANT REVEAL VIEW ==================== -->
     <section id="reveal-view" class="card hidden">
-      <div class="badge">🎄 Семейный Тайный Санта</div>
+      <div class="badge">🎄 Тайный Санта Бектуровых</div>
 
       <!-- Step 1: Before reveal -->
       <div id="reveal-step-closed">
@@ -586,14 +582,8 @@
           <div class="result-label">В этом году</div>
           <div id="result-target" class="result-target">Вы дарите ...</div>
         </div>
-        <div class="note-box">
-          <span class="icon">🎄</span>
-          <div>
-            Взрослые дарят подарки друг другу по Тайному Санте, а <strong>детям подарки от всех</strong>!
-          </div>
-        </div>
         <p class="reassure-text">
-          Ссылку можно открыть снова в любой момент — результат не изменится. Можно сделать скриншот на память 📸
+          Ссылку можно открыть снова в любой момент, результат не изменится. Можно сделать скриншот на память 📸
         </p>
         <button type="button" id="btn-hide-gift" class="btn btn-ghost">
           Скрыть обратно
@@ -611,7 +601,7 @@
       <a id="btn-go-home" href="./" class="btn btn-secondary">На главную</a>
     </section>
 
-    <div class="footer-credit">Семейный Тайный Санта · С наступающим Новым годом ❄️</div>
+    <div class="footer-credit">С наступающим Новым годом ❄️</div>
   </main>
 
   <script>
@@ -863,7 +853,7 @@
 
         const uniqueCheck = new Set(cleaned.map((s) => s.toLowerCase()));
         if (uniqueCheck.size !== cleaned.length) {
-          errorEl.textContent = 'Имена не должны повторяться — уточните, чтобы не перепутать ссылки.';
+          errorEl.textContent = 'Имена не должны повторяться, чтобы не перепутать ссылки.';
           errorEl.classList.remove('hidden');
           return;
         }
